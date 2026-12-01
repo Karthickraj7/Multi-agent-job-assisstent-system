@@ -3,6 +3,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,7 +30,9 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
 
     gemini_api_key: str = ""
-    grok_api_key: str = ""
+    # Groq Cloud uses the OpenAI-compatible API. GROK_API_KEY is accepted as a
+    # legacy alias because earlier releases shipped that variable name.
+    groq_api_key: str = Field(default="", validation_alias=AliasChoices("GROQ_API_KEY", "GROK_API_KEY"))
     openai_api_key: str = ""
     anthropic_api_key: str = ""
     adzuna_app_id: str = ""

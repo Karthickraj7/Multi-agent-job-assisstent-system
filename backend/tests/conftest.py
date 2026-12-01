@@ -15,6 +15,9 @@ os.environ["SECRET_KEY"] = "test-secret-key-for-pytest-only-32chars-min"
 os.environ["DEMO_MODE"] = "true"
 os.environ["ENVIRONMENT"] = "test"
 os.environ["UPLOAD_DIR"] = str(Path(tempfile.gettempdir()) / "jobpilot_test_uploads")
+# Keep the suite hermetic: never call a live AI provider during tests.
+for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "GROK_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
+    os.environ[key] = ""
 
 from fastapi.testclient import TestClient  # noqa: E402
 

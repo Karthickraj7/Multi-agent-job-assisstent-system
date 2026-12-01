@@ -29,7 +29,7 @@ SKILL_TAXONOMY = {
     "machine learning": ["machine learning", "ml", "scikit-learn", "sklearn"],
     "pytorch": ["pytorch", "torch"],
     "tensorflow": ["tensorflow"],
-    "llm": ["llm", "large language model", "langchain", "rag", "openai", "gemini", "grok"],
+    "llm": ["llm", "large language model", "langchain", "rag", "openai", "gemini", "groq", "grok"],
     "terraform": ["terraform"],
     "linux": ["linux", "ubuntu", "bash"],
     "ci/cd": ["ci/cd", "github actions", "gitlab ci", "jenkins"],
